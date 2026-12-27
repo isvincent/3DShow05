@@ -1,0 +1,5 @@
+// 本機預覽伺服器：node serve.mjs [埠號]
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const root = process.env.ROOT || path.dirname(fileURLToPath(import.meta.url)), port = +(process.argv[2] || 8080);
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain' };
+http.createServer((q, r) => { let f = path.join(root, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (!f.startsWith(root)) return r.writeHead(403).end(); if (f.endsWith(path.sep) || (fs.existsSync(f) && fs.statSync(f).isDirectory())) f = path.join(f, 'index.html'); fs.readFile(f, (e, d) => (e ? r.writeHead(404).end('找不到檔案') : r.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }).end(d))); }).listen(port, '127.0.0.1', () => console.log(`http://localhost:${port}/`));

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>倒帶換位｜時間控制與多重視角</title>
+<meta name="description" content="像剪接師一樣拉動時間軸、切換機位，看同一件事在不同時刻、不同人眼中的樣子。">
+<meta name="theme-color" content="#cfd4d8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="js/vendor/three.js">
+</head>
+<body>
+<div id="boot">正在載入素材…</div>
+<main id="stage-wrap"><canvas id="stage" tabindex="0" aria-label="3D 節目畫面，可拖曳旋轉"></canvas></main>
+<div id="labels"></div>
+<header id="bin" data-inset="t"><b class="brand">倒帶換位</b><nav id="nav" aria-label="素材"></nav>
+  <div class="tools">
+    <button class="ic" data-act="sound" aria-label="背景音樂"></button>
+    <button class="ic" data-act="settings" data-icon="gear" aria-label="聲音與畫質設定"></button>
+    <button class="ic" data-act="project" data-icon="screen" aria-label="教師投影模式"></button>
+    <button class="ic" data-act="install" data-icon="plus" aria-label="安裝成應用程式" hidden></button>
+    <button class="ic" data-act="help" data-icon="help" aria-label="操作說明"></button>
+  </div></header>
+<aside id="mons" data-inset="l" aria-label="監看畫面"></aside>
+<div id="wipe" aria-hidden="true" hidden><i></i></div>
+<div id="lens" role="toolbar" aria-label="鏡頭">
+  <button class="ic" data-act="home" data-icon="home" aria-label="回到全景"></button>
+  <button class="ic" data-act="zin" data-icon="plus" aria-label="拉近"></button>
+  <button class="ic" data-act="zout" data-icon="minus" aria-label="拉遠"></button>
+  <button class="ic" data-act="labels" data-icon="tag" aria-label="顯示或隱藏標籤"></button>
+</div>
+<aside id="insp" data-inset="r" aria-label="屬性與讀數"><section class="box"><h2>調整</h2><div id="controls"></div></section><section class="box"><h2>讀數</h2><div id="readouts"></div></section></aside>
+<section id="desk" data-inset="b" aria-label="時間軸與導覽">
+  <div id="sub"><h1 id="stepTitle"></h1><p id="caption" aria-live="polite"></p><p id="task" hidden></p></div>
+  <div id="xport"><output id="tc"></output><button class="ic" data-act="prev" data-icon="prev" aria-label="上一段"></button><button class="playb" data-act="play"></button><button class="ic" data-act="next" data-icon="next" aria-label="下一段"></button>
+    <div class="acts"><button class="btn main" data-act="record" data-icon="camera">擷取</button><button class="btn" data-act="book" data-icon="book">紀錄本</button><button class="btn" data-act="learn" data-icon="learn">學習單</button><button class="btn" data-act="reset" data-icon="reset">重來</button></div><button class="ic only-m" data-act="panel" data-icon="panel" aria-label="打開或關閉調整與讀數"></button></div>
+  <div class="trk guide"><span>導覽</span><div id="dots"></div></div>
+  <div id="time" role="slider" tabindex="0" aria-label="時間軸播放頭"><div id="ruler"></div><div id="tracks"></div><i id="head"></i></div>
+</section>
+<section id="welcome" aria-label="選擇素材"><header><h1>倒帶換位</h1><p>同一件事，換個時間、換個位置再看一次。時間軸上有五段素材，挑一段拉進來剪。</p></header><div id="reel"><i class="needle"></i></div><button class="btn" data-act="free">先自己逛逛</button></section>
+<noscript>這個網站需要開啟 JavaScript 才能顯示 3D 場景。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
